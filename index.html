@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amit Madgula · Research</title>
+<meta name="description" content="Amit Madgula studies agents that act on real systems: a finite action space, a virtually infinite context window, and continual learning without training.">
+<meta property="og:title" content="Amit Madgula">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3CclipPath id='t'%3E%3Crect width='24' height='24' rx='5.5'/%3E%3C/clipPath%3E%3Crect width='24' height='24' rx='5.5' fill='%231e2531'/%3E%3Cg clip-path='url(%23t)'%3E%3Ccircle cx='15' cy='15' r='14' fill='%232f3a78'/%3E%3Ccircle cx='17.04' cy='17.04' r='9.2' fill='%23a4537c'/%3E%3Ccircle cx='18.99' cy='18.99' r='4.6' fill='%23f3c896'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #0f131a; --ink: #e9edf4; --dim: #b8c1cf; --faint: #8994a6; --rule: #262d38; --tint: #151a22; --link: #9aa6ee; --card: #151a22;
+    --indigo: #2f3a78; --plum: #a4537c; --peach: #f3c896; --night: #1e2531;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { color: #e7a3c4; text-decoration: underline; text-underline-offset: 0.18em; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+
+  .hero { background: var(--night); color: #eef0f5; position: relative; overflow: hidden; }
+  .hero .rings { position: absolute; right: -9rem; top: -6rem; width: 40rem; height: 40rem; }
+  .hero-in { position: relative; max-width: 68rem; margin: 0 auto; padding: 5.5rem 1.5rem 5rem; }
+  .hero h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 4.25rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; }
+  .role { margin: 0.75rem 0 0; font-family: var(--sans); font-size: 1rem; font-weight: 500; color: var(--peach); }
+  .hero .lead { margin: 1.5rem 0 0; max-width: 34rem; font-size: 1.3rem; line-height: 1.5; color: #d9dde6; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; margin-top: 2rem; font-family: var(--sans); font-size: 0.9375rem; font-weight: 500; }
+  .links a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.9rem; border-radius: 999px; color: #eef0f5; background: rgb(30 37 49 / 0.7); border: 1px solid #4a5366; }
+  .links a:hover { text-decoration: none; border-color: var(--peach); color: #ffffff; }
+  .links svg { width: 1rem; height: 1rem; }
+
+  .page { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem; padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+  section:first-child { border-top: 0; }
+  h2 { margin: 0; font-family: var(--sans); font-size: 0.9375rem; font-weight: 600; color: var(--faint); position: sticky; top: 1.5rem; align-self: start; }
+
+  .start img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--rule); background: #0f131a; }
+  .start p { margin: 1rem 0 0; max-width: 40rem; color: var(--dim); }
+
+  .news { margin: 0; padding: 0; list-style: none; }
+  .news li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.55rem 0; }
+  .news time { font-family: var(--mono); font-size: 0.8125rem; color: var(--peach); padding-top: 0.25rem; }
+
+  .line { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem; padding: 2.25rem 0; border-top: 1px solid var(--rule); }
+  .line:first-child { border-top: 0; padding-top: 0; }
+  .fig { margin: 0; }
+  .fig svg { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--tint); box-shadow: inset 0 0 0 1px var(--rule); }
+  .fig figcaption { margin-top: 0.5rem; font-family: var(--sans); font-size: 0.75rem; line-height: 1.45; color: var(--faint); }
+  .line h3 { margin: 0; font-size: 1.6rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  .status { margin: 0.4rem 0 0.9rem; font-family: var(--sans); font-size: 0.8125rem; color: var(--faint); }
+  .tag { display: inline-block; margin-right: 0.5rem; padding: 0.1rem 0.55rem; border-radius: 999px; font-weight: 500; color: var(--link); background: #232a45; }
+  .line p { margin: 0 0 0.7rem; }
+  .line b { font-weight: 600; }
+  .ideas { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+  .ideas li { position: relative; margin: 0 0 0.5rem; padding-left: 1.25rem; color: var(--dim); }
+  .ideas li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--peach); }
+  .ideas b { color: var(--ink); }
+  .facts { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; margin: 1.25rem 0 0; }
+  .facts div { display: flex; flex-direction: column; }
+  .facts b { font-size: 2rem; font-weight: 500; line-height: 1; color: var(--peach); }
+  .facts span { font-family: var(--sans); font-size: 0.8125rem; color: var(--faint); margin-top: 0.3rem; }
+
+  .pubs { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+  .pubs li { position: relative; padding: 0 0 1.25rem 2.5rem; counter-increment: p; }
+  .pubs li::before { content: "[" counter(p) "]"; position: absolute; left: 0; top: 0.15rem; font-family: var(--mono); font-size: 0.8125rem; color: var(--faint); }
+  .pub-title { font-weight: 600; font-size: 1.15rem; line-height: 1.35; }
+  .pub-meta { margin: 0.2rem 0 0; font-family: var(--sans); font-size: 0.875rem; color: var(--faint); }
+  .pub-meta .me { color: var(--ink); font-weight: 600; }
+  .pill { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem; border: 1px solid var(--rule); border-radius: 4px; font-size: 0.75rem; color: var(--dim); }
+
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; }
+  .project { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); color: var(--ink); }
+  .project:hover { text-decoration: none; color: var(--ink); border-color: var(--link); }
+  .project svg { flex: none; width: 3rem; height: 3rem; }
+  .project b { display: block; font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--link); }
+  .project span { display: block; font-size: 1rem; line-height: 1.45; color: var(--dim); margin-top: 0.2rem; }
+  .project small { display: block; font-family: var(--mono); font-size: 0.75rem; color: var(--faint); margin-top: 0.5rem; }
+
+  .activity-sum { margin: 0 0 1rem; color: var(--dim); }
+  .activity-sum b { color: var(--ink); font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  #heat { display: block; }
+  .legend { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.6rem; font-family: var(--sans); font-size: 0.75rem; color: var(--faint); }
+  .legend i { width: 0.7rem; height: 0.7rem; border-radius: 2px; display: inline-block; }
+
+  .principle { margin: 0; font-size: 1.5rem; line-height: 1.4; max-width: 40rem; font-style: italic; }
+  .principle + p { margin: 1rem 0 0; color: var(--dim); max-width: 40rem; }
+
+  footer { max-width: 68rem; margin: 0 auto; padding: 1.5rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; font-family: var(--sans); font-size: 0.8125rem; color: var(--faint); }
+  footer p { margin: 0; }
+
+  @media (max-width: 52rem) {
+    section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 2.5rem 0; }
+    h2 { position: static; }
+    .line { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .fig { max-width: 20rem; }
+    .hero .rings { width: 26rem; height: 26rem; right: -10rem; top: auto; bottom: -10rem; opacity: 0.55; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="rings" viewBox="0 0 800 800" aria-hidden="true"><circle cx="420" cy="440" r="400" fill="#2f3a78"/><circle cx="500" cy="520" r="262" fill="#a4537c"/><circle cx="576" cy="596" r="132" fill="#f3c896"/></svg>
+  <div class="hero-in">
+    <h1>Amit Madgula</h1>
+    <p class="role">Independent researcher · AI agents · Amsterdam</p>
+    <p class="lead">I study agents that act on real systems. Most agents are built over software, a tool for every intent. I put the agent under it, so every action is bounded, attributable and checkable.</p>
+    <div class="links">
+      <a href="https://github.com/AmitSharmamad"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/amit-madgula/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+      <a href="https://github.com/AmitSharmamad/vasishta">Vasishta</a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="start">
+    <h2>Start here</h2>
+    <div>
+      <picture>
+        <img src="readme-over-under-dark.png" alt="Over the software: a tool for every intent, a new protocol to carry the tools, and the agent on top. Under the software: the agent goes under it, one tool per application protocol, credential blind.">
+      </picture>
+      <p>If the calls, the credentials pipeline and the checks are all fixed, the model is the only free variable left. My three lines of research follow from that.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>News</h2>
+    <ul class="news">
+      <li><time>Dec 2026</time><span>Released <a href="https://github.com/AmitSharmamad/vasishta-apps">vasishta-apps</a>, the apps on Vasishta's desktop.</span></li>
+      <li><time>Nov 2026</time><span>Built <a href="https://github.com/AmitSharmamad/bbh-2026">Sherlock Holmes</a>, an agent for ledger forensics, at the Tech: Europe hackathon.</span></li>
+      <li><time>Nov 2026</time><span>Released <a href="https://github.com/AmitSharmamad/vasishta-store">vasishta-store</a>: services and apps that work with aposix and atty.</span></li>
+      <li><time>Oct 2026</time><span>Made <a href="https://github.com/AmitSharmamad/vasishta">Vasishta</a> public.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Research</h2>
+    <div>
+      <article class="line">
+        <figure class="fig"><svg viewBox="0 0 216 162" role="img" aria-labelledby="f1">
+<title id="f1">A fixed set of calls inside a boundary reaching many services outside it, with credentials held in the layer</title>
+<g fill="#4a5366">
+<circle cx="22" cy="24" r="3"/><circle cx="52" cy="14" r="3"/><circle cx="168" cy="16" r="3"/><circle cx="196" cy="32" r="3"/><circle cx="14" cy="80" r="3"/><circle cx="202" cy="84" r="3"/><circle cx="20" cy="136" r="3"/><circle cx="58" cy="150" r="3"/><circle cx="158" cy="150" r="3"/><circle cx="196" cy="132" r="3"/><circle cx="110" cy="10" r="3"/><circle cx="108" cy="154" r="3"/><circle cx="36" cy="52" r="2.5"/><circle cx="182" cy="58" r="2.5"/><circle cx="34" cy="112" r="2.5"/><circle cx="184" cy="110" r="2.5"/>
+</g>
+<g stroke="#8f9be0" stroke-width="1" opacity="0.55">
+<line x1="108" y1="68" x2="52" y2="14"/><line x1="108" y1="68" x2="168" y2="16"/><line x1="96" y1="90" x2="14" y2="80"/><line x1="96" y1="90" x2="58" y2="150"/><line x1="120" y1="90" x2="202" y2="84"/><line x1="120" y1="90" x2="196" y2="132"/>
+</g>
+<circle cx="108" cy="82" r="38" fill="#232a45" stroke="#8f9be0" stroke-width="1.5" stroke-dasharray="3 5" stroke-linecap="round"/>
+<circle cx="108" cy="68" r="7" fill="#e9edf4"/><circle cx="96" cy="90" r="7" fill="#e9edf4"/><circle cx="120" cy="90" r="7" fill="#e9edf4"/>
+<g transform="translate(140 108)"><rect x="0" y="6" width="16" height="12" rx="2.5" fill="#8f9be0"/><path d="M3.5 6V3.5a4.5 4.5 0 0 1 9 0V6" fill="none" stroke="#8f9be0" stroke-width="2"/></g>
+</svg><figcaption>A few calls inside the layer, any number of services outside it. Credentials stay in the layer.</figcaption></figure>
+        <div>
+          <h3>Finite action space for agents</h3>
+          <p class="status"><span class="tag">Working paper</span>Draft, 2026</p>
+          <p><b>Problem.</b> Agents get one tool per action, so their tool lists grow without end, and code that runs with the network open can do anything. Neither can be bounded or audited.</p>
+          <p><b>Approach.</b> The agent acts only through a fixed set of calls on top of universal application protocols. Every intent ends as an authenticated call, and the ways to authenticate are finite.</p>
+          <ul class="ideas">
+            <li><b>Credentials never reach the model.</b> The layer's pipelines authenticate each call; the model only reasons.</li>
+            <li><b>No network for code.</b> Bash and code run without it; every network operation goes through the fixed calls.</li>
+            <li><b>Services install by declaration.</b> Adding one adds no call, so the agent's reach grows while its action space stays fixed.</li>
+          </ul>
+          <div class="facts"><div><b>45,748</b><span>API operations</span></div><div><b>147</b><span>OpenAPI specifications</span></div><div><b>145</b><span>services in the corpus</span></div></div>
+        </div>
+      </article>
+      <article class="line">
+        <figure class="fig"><svg viewBox="0 0 216 162" role="img" aria-labelledby="f2">
+<title id="f2">A context window holding a few live results while folded results stay whole in a record, each reachable by a pointer</title>
+<rect x="14" y="14" width="96" height="134" rx="8" fill="#1c222c" stroke="#8f9be0" stroke-width="1.5"/>
+<rect x="24" y="26" width="76" height="8" rx="2" fill="#3a4252"/>
+<rect x="24" y="40" width="76" height="5" rx="2" fill="#e9edf4" opacity="0.18"/>
+<rect x="24" y="52" width="76" height="5" rx="2" fill="#e9edf4" opacity="0.18"/>
+<rect x="24" y="64" width="76" height="5" rx="2" fill="#e9edf4" opacity="0.18"/>
+<rect x="24" y="84" width="76" height="16" rx="3" fill="#8f9be0" opacity="0.85"/>
+<rect x="24" y="108" width="76" height="16" rx="3" fill="#8f9be0" opacity="0.85"/>
+<text x="30" y="95.5" font-family="Inter, sans-serif" font-size="8" fill="#1c222c">folded · #12</text>
+<text x="30" y="119.5" font-family="Inter, sans-serif" font-size="8" fill="#1c222c">folded · #27</text>
+<rect x="140" y="30" width="62" height="102" rx="6" fill="#151a22" stroke="#3a4252"/>
+<text x="148" y="46" font-family="Inter, sans-serif" font-size="8" fill="#8994a6">record</text>
+<g fill="#e9edf4" opacity="0.2"><rect x="148" y="54" width="46" height="5" rx="2"/><rect x="148" y="64" width="46" height="5" rx="2"/><rect x="148" y="74" width="46" height="5" rx="2"/><rect x="148" y="84" width="46" height="5" rx="2"/><rect x="148" y="94" width="46" height="5" rx="2"/><rect x="148" y="104" width="46" height="5" rx="2"/><rect x="148" y="114" width="46" height="5" rx="2"/></g>
+<g fill="none" stroke="#8f9be0" stroke-width="1.25" stroke-linecap="round"><path d="M100 92 C 124 92, 124 66, 146 66"/><path d="M100 116 C 126 116, 126 106, 146 106"/></g>
+</svg><figcaption>The window holds only the work in view. Folded results stay whole in the record and come back by pointer.</figcaption></figure>
+        <div>
+          <h3>Virtually infinite context window</h3>
+          <p class="status"><span class="tag">Working paper</span>Draft, 2026</p>
+          <p><b>Problem.</b> When an agent's context window fills up, it summarises. Summaries lose the thing itself and its source, so an action can no longer be traced to what it rests on.</p>
+          <p><b>Approach.</b> Nothing is replaced. Everything that reaches the agent gets a pointer the model never writes, and the agent manages its own window with those pointers.</p>
+          <ul class="ideas">
+            <li><b>Fold, unfold, read.</b> The agent folds finished work out of view and reads any result back exactly as it was saved.</li>
+            <li><b>Intent backtracking.</b> Every call cites the pointers it rests on. A judge checks each link, and any action can be walked back to the user's words.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="line">
+        <figure class="fig"><svg viewBox="0 0 216 162" role="img" aria-labelledby="f3">
+<title id="f3">A loop in which a memory is shown, named by the agent, held up or not by the world, and ranked again</title>
+<defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8f9be0"/></marker></defs>
+<g fill="none" stroke="#8f9be0" stroke-width="1.5" marker-end="url(#ah)">
+<path d="M126 38 C 162 40, 178 58, 180 76"/>
+<path d="M178 96 C 172 118, 150 128, 126 128"/>
+<path d="M90 128 C 58 128, 38 116, 36 98"/>
+<path d="M36 66 C 40 50, 58 40, 88 38"/>
+</g>
+<g font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#e9edf4" text-anchor="middle">
+<rect x="80" y="26" width="56" height="24" rx="12" fill="#1c222c" stroke="#3a4252"/><text x="108" y="42">shown</text>
+<rect x="152" y="74" width="58" height="24" rx="12" fill="#1c222c" stroke="#3a4252"/><text x="181" y="90">named</text>
+<rect x="78" y="116" width="60" height="24" rx="12" fill="#1c222c" stroke="#3a4252"/><text x="108" y="132">held up</text>
+<rect x="6" y="70" width="60" height="24" rx="12" fill="#8f9be0"/><text x="36" y="86" fill="#1c222c">ranked</text>
+</g>
+<text x="108" y="86" font-family="Inter, sans-serif" font-size="8.5" fill="#8994a6" text-anchor="middle">no model is trained</text>
+</svg><figcaption>Use strengthens a memory: shown, named by the agent, held up by the world, ranked again.</figcaption></figure>
+        <div>
+          <h3>Agentic continual learning</h3>
+          <p class="status"><span class="tag">Working paper</span>Draft, 2026</p>
+          <p><b>Problem.</b> An agent forgets what it learned when a chat ends, and retraining a model to keep it is slow, costly and opaque.</p>
+          <p><b>Approach.</b> The agent keeps memories, each with its own pointer, ranked by how they are used. The memories are the weights and the ranking is the bias: the agent learns continuously, and no model is trained.</p>
+          <ul class="ideas">
+            <li><b>Remember, recall, revise, forget.</b> The agent manages its own memories; the relevant ones are injected at each step.</li>
+            <li><b>Ranking from use.</b> Nearness in meaning, times how often a memory is named when shown, times how often those calls hold up.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Papers in preparation</h2>
+    <ol class="pubs">
+      <li><div class="pub-title">aposix: separating reasoning from execution, by construction</div><p class="pub-meta"><span class="me">Amit Madgula</span>. Working paper, 2026.<span class="pill">Draft on request</span></p></li>
+      <li><div class="pub-title">Pointers: a virtually infinite context window and intent backtracking</div><p class="pub-meta"><span class="me">Amit Madgula</span>. Working paper, 2026.<span class="pill">Draft on request</span></p></li>
+      <li><div class="pub-title">Unix agents: aposix and the model as the only free variable</div><p class="pub-meta"><span class="me">Amit Madgula</span>. Working paper, 2026.<span class="pill">Draft on request</span></p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="projects">
+      <a class="project" href="https://github.com/AmitSharmamad/vasishta"><svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="m1"><rect width="24" height="24" rx="5.5"/></clipPath><rect width="24" height="24" rx="5.5" fill="#1e2531"/><g clip-path="url(#m1)"><circle cx="15" cy="15" r="14" fill="#2f3a78"/><circle cx="17.04" cy="17.04" r="9.2" fill="#a4537c"/><circle cx="18.99" cy="18.99" r="4.6" fill="#f3c896"/></g></svg><div><b>Vasishta</b><span>The three lines, built as one open system for agents on the Unix philosophy.</span><small>TypeScript · Python</small></div></a>
+      <a class="project" href="https://github.com/AmitSharmamad/bbh-2026"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1c222c"/><circle cx="21" cy="21" r="10" fill="none" stroke="#8f9be0" stroke-width="3"/><path d="M28.5 28.5 37 37" stroke="#a4537c" stroke-width="4" stroke-linecap="round"/></svg><div><b>Sherlock Holmes</b><span>An agent narrows a company ledger to a few claims and files a case for a human. It never accuses anyone.</span><small>Tech: Europe hackathon</small></div></a>
+      <a class="project" href="https://github.com/AmitSharmamad/vasishta-store"><svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="m2"><rect width="24" height="24" rx="5.5"/></clipPath><rect width="24" height="24" rx="5.5" fill="#1e2531"/><g clip-path="url(#m2)"><circle cx="15" cy="15" r="14" fill="#2f3a78"/><circle cx="17.04" cy="17.04" r="9.2" fill="#a4537c"/><circle cx="18.99" cy="18.99" r="4.6" fill="#f3c896"/></g></svg><div><b>Vasishta Store</b><span>Services and apps that work with aposix and atty.</span><small>Python</small></div></a>
+      <a class="project" href="https://github.com/AmitSharmamad/vasishta-apps"><svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="m3"><rect width="24" height="24" rx="5.5"/></clipPath><rect width="24" height="24" rx="5.5" fill="#1e2531"/><g clip-path="url(#m3)"><circle cx="15" cy="15" r="14" fill="#2f3a78"/><circle cx="17.04" cy="17.04" r="9.2" fill="#a4537c"/><circle cx="18.99" cy="18.99" r="4.6" fill="#f3c896"/></g></svg><div><b>Vasishta apps</b><span>The apps on Vasishta's desktop.</span><small>TypeScript · Go · Python · Rust</small></div></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Activity</h2>
+    <div>
+      <p class="activity-sum" id="sum">Commits per day across my repositories.</p>
+      <div class="scroll"><svg id="heat" role="img" aria-label="Commits per day over the last year"></svg></div>
+      <div class="legend">Less <i style="background:#1c222c"></i><i style="background:#2a3266"></i><i style="background:#3f4ea3"></i><i style="background:#6f7fd6"></i><i style="background:#b3bcff"></i> More</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The view behind it</h2>
+    <div>
+      <p class="principle">Neither the system nor the developer should reason on behalf of the agent. The system should hold the security, keep the record, and reason nowhere.</p>
+      <p>Everything outside the model is fixed: the calls, the credentials pipelines, the kinds of pointer, and the questions a judge asks of each citation. That makes an agent's behaviour something you can bound, check and explain, rather than something you hope for.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Independent research, not affiliated with my employer.</p>
+  <p>Last updated December 2026</p>
+</footer>
+
+<script src="contributions.js"></script>
+<script>
+{
+  const data = window.COMMITS;
+  const svg = document.getElementById('heat');
+  if (data) {
+    const counts = Object.values(data.days);
+    const total = counts.reduce((a, b) => a + b, 0);
+    const dates = Object.keys(data.days).sort();
+    const last = new Date(dates[dates.length - 1] + 'T00:00:00');
+    const month = d => d.toLocaleString('en', { month: 'long', year: 'numeric' });
+    document.getElementById('sum').innerHTML = '<b>' + total.toLocaleString('en') + '</b> commits across <b>' + data.repositories + '</b> repositories, ' + month(new Date(dates[0] + 'T00:00:00')) + ' to ' + month(last) + '. The last year:';
+    const shades = ['#1c222c', '#2a3266', '#3f4ea3', '#6f7fd6', '#b3bcff'];
+    const shade = n => n === 0 ? shades[0] : n < 3 ? shades[1] : n < 7 ? shades[2] : n < 13 ? shades[3] : shades[4];
+    const cell = 12, gap = 3, weeks = 53;
+    const start = new Date(last); start.setDate(start.getDate() - (weeks - 1) * 7 - start.getDay());
+    let rects = '';
+    let labels = '';
+    for (let w = 0; w < weeks; w++) {
+      for (let d = 0; d < 7; d++) {
+        const day = new Date(start); day.setDate(start.getDate() + w * 7 + d);
+        if (day > last) continue;
+        const key = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0');
+        const n = data.days[key] || 0;
+        rects += '<rect x="' + (w * (cell + gap)) + '" y="' + (18 + d * (cell + gap)) + '" width="' + cell + '" height="' + cell + '" rx="2" fill="' + shade(n) + '"><title>' + key + ': ' + n + '</title></rect>';
+        if (d === 0 && day.getDate() <= 7) labels += '<text x="' + (w * (cell + gap)) + '" y="11" font-size="10" fill="#8994a6" font-family="Inter, sans-serif">' + day.toLocaleString('en', { month: 'short' }) + '</text>';
+      }
+    }
+    svg.setAttribute('width', weeks * (cell + gap));
+    svg.setAttribute('height', 18 + 7 * (cell + gap));
+    svg.innerHTML = labels + rects;
+  }
+}
+</script>
+</body>
+</html>
